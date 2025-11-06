@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAVEFINITY | Protecting Our Planet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --primary-green: #2e8b57;
+            --light-green: #90ee90;
+            --dark-green: #1a5c38;
+            --blue: #1e90ff;
+            --light-blue: #87cefa;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --earth-blue: #3a86ff;
+            --earth-green: #38b000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-green), var(--dark-green));
+            color: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 8rem 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #38b000, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin: 0 auto 2.5rem;
+            max-width: 700px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--earth-blue), var(--earth-green));
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-green);
+            font-size: 2.5rem;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            color: var(--primary-green);
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--earth-blue), var(--earth-green));
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--earth-blue);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--dark-gray);
+        }
+        
+        .visualization {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin: 2.5rem 0;
+        }
+        
+        .pledge-form {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .tips-list {
+            list-style-type: none;
+        }
+        
+        .tips-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tips-list li:before {
+            content: "✓";
+            color: var(--earth-green);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .success-story {
+            background-color: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--earth-green);
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-green), #1a3c5c);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--light-green);
+        }
+        
+        /* Earth Symbol Styles */
+        .mystery-earth {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.5s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .mystery-earth:hover {
+            transform: scale(1.1) rotate(15deg);
+            animation: none;
+        }
+        
+        .earth-body {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, var(--earth-blue), var(--earth-green), #2a9d8f);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .earth-body:before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .earth-body:after {
+            content: '';
+            position: absolute;
+            bottom: 15%;
+            right: 25%;
+            width: 20%;
+            height: 20%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .message-bubble {
+            position: absolute;
+            bottom: 120px;
+            right: 0;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-width: 220px;
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .message-bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--white) transparent;
+        }
+        
+        .mystery-earth:hover .message-bubble {
+            opacity: 1;
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 150px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(to right, var(--earth-blue), var(--earth-green));
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            line-height: 1.4;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(to right, var(--earth-blue), var(--earth-green));
+            color: var(--white);
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .chatbot-input button {
+            background: linear-gradient(to right, var(--earth-blue), var(--earth-green));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tts-toggle {
+            background: none;
+            border: none;
+            color: var(--earth-blue);
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .chatbot-container {
+                width: 320px;
+                height: 480px;
+                right: 10px;
+            }
+            
+            .mystery-earth {
+                width: 80px;
+                height: 80px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>SAVEFINITY</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#plastic-free"><i class="fas fa-recycle"></i> Plastic-Free</a></li>
+                        <li><a href="#save-water"><i class="fas fa-tint"></i> Save Water</a></li>
+                        <li><a href="#tree-plantation"><i class="fas fa-tree"></i> Plant Trees</a></li>
+                        <li><a href="#climate-change"><i class="fas fa-temperature-high"></i> Climate</a></li>
+                        <li><a href="#clean-community"><i class="fas fa-hands-helping"></i> Clean Community</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>SAVEFINITY</h1>
+                <p>Join our global movement to protect our planet through sustainable actions and environmental awareness.</p>
+                <a href="#tree-plantation" class="btn">Pledge a Tree Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plastic-Free Planet Section -->
+    <section id="plastic-free" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-recycle"></i> Plastic-Free Planet</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Plastic pollution is threatening our ecosystems. Learn about the impact and discover sustainable alternatives.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">8 million</div>
+                    <div class="stat-label">Tons of plastic enter oceans each year</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">500 years</div>
+                    <div class="stat-label">Time for plastic to decompose</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1 million</div>
+                    <div class="stat-label">Marine animals killed by plastic annually</div>
+                </div>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Plastic Pollution Facts</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Only 9% of all plastic ever produced has been recycled</li>
+                            <li>Plastic bottles can take 450 years to decompose</li>
+                            <li>By 2050, there could be more plastic than fish in the ocean</li>
+                            <li>Microplastics have been found in 90% of bottled water</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Eco-Friendly Alternatives</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Use reusable bags instead of plastic bags</li>
+                            <li>Carry a reusable water bottle</li>
+                            <li>Choose products with minimal packaging</li>
+                            <li>Use glass or metal containers for food storage</li>
+                            <li>Switch to bamboo toothbrushes</li>
+                            <li>Choose natural fiber clothing over synthetic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Take the Plastic-Free Challenge</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Commit to reducing your plastic footprint:</p>
+                        <div class="form-group">
+                            <label for="pledge-type">I pledge to reduce:</label>
+                            <select id="pledge-type">
+                                <option value="bags">Plastic bags</option>
+                                <option value="bottles">Plastic bottles</option>
+                                <option value="straws">Plastic straws</option>
+                                <option value="packaging">Excessive packaging</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pledge-duration">For how long:</label>
+                            <select id="pledge-duration">
+                                <option value="week">One week</option>
+                                <option value="month">One month</option>
+                                <option value="forever">Forever</option>
+                            </select>
+                        </div>
+                        <button class="btn" style="width: 100%;" onclick="takePlasticPledge()">Take the Pledge</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Save Water Section -->
+    <section id="save-water" class="section" style="background-color: #f0f8ff;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-tint"></i> Save Water, Save Life</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Water is a precious resource. Learn how small changes in your daily routine can make a big difference.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">2.2 billion</div>
+                    <div class="stat-label">People lack access to safe drinking water</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">30%</div>
+                    <div class="stat-label">Of water is wasted through leaks in homes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">70%</div>
+                    <div class="stat-label">Of freshwater is used for agriculture</div>
+                </div>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daily Water Saving Tips</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Turn off the tap while brushing teeth (saves 8 gallons/day)</li>
+                            <li>Take 5-minute showers instead of baths</li>
+                            <li>Fix leaky faucets promptly</li>
+                            <li>Only run dishwashers and washing machines with full loads</li>
+                            <li>Collect rainwater for gardening</li>
+                            <li>Water plants early morning or late evening to reduce evaporation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Water Usage Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="shower-time">Average shower time (minutes):</label>
+                            <input type="number" id="shower-time" value="10" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="shower-frequency">Showers per day:</label>
+                            <input type="number" id="shower-frequency" value="1" min="1">
+                        </div>
+                        <button class="btn" onclick="calculateWaterUsage()">Calculate Usage</button>
+                        <div id="water-result" style="margin-top: 1rem; padding: 1rem; background-color: var(--light-gray); border-radius: 4px; display: none;">
+                            <p>Your estimated monthly shower water usage: <span id="water-usage">0</span> gallons</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Success Stories</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="success-story">
+                            <h4>Chennai's Water Revival</h4>
+                            <p>Through rainwater harvesting and lake restoration, Chennai increased its water security by 35% in just 5 years.</p>
+                        </div>
+                        <div class="success-story">
+                            <h4>California's Conservation Success</h4>
+                            <p>During the 2012-2016 drought, Californians reduced water usage by 25%, saving over 1.2 million acre-feet of water.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tree Plantation Section -->
+    <section id="tree-plantation" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-tree"></i> Tree Plantation Drive</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Join our global effort to plant trees and combat deforestation. Every tree makes a difference.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="trees-planted">12,547</div>
+                    <div class="stat-label">Trees planted through our initiative</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">15 million</div>
+                    <div class="stat-label">Trees lost annually to deforestation</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">48 lbs</div>
+                    <div class="stat-label">CO2 absorbed by a mature tree each year</div>
+                </div>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Why Plant Trees?</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Trees absorb CO2 and release oxygen</li>
+                            <li>They help prevent soil erosion</li>
+                            <li>Trees provide habitat for wildlife</li>
+                            <li>They cool urban areas and reduce energy costs</li>
+                            <li>Trees improve mental health and well-being</li>
+                            <li>They increase property values</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tree Planting Progress</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="treeChart" width="400" height="200"></canvas>
+                        <p style="text-align: center; margin-top: 1rem;">Our goal: 50,000 trees by 2025</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pledge a Tree</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="pledge-form">
+                            <div class="form-group">
+                                <label for="user-name">Your Name:</label>
+                                <input type="text" id="user-name" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="tree-count">Number of trees to pledge:</label>
+                                <input type="number" id="tree-count" min="1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="planting-location">Preferred planting location:</label>
+                                <select id="planting-location">
+                                    <option value="urban">Urban area</option>
+                                    <option value="forest">Reforestation area</option>
+                                    <option value="coastal">Coastal region</option>
+                                    <option value="school">School/Community center</option>
+                                </select>
+                            </div>
+                            <button class="btn" style="width: 100%;" onclick="pledgeTree()">Pledge Now</button>
+                            <div id="pledge-result" style="margin-top: 1rem; padding: 1rem; background-color: var(--light-green); border-radius: 4px; display: none;">
+                                <p>Thank you for your pledge! Together we're making a difference.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Climate Change Section -->
+    <section id="climate-change" class="section" style="background-color: #fffaf0;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-temperature-high"></i> Climate Change Awareness</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Understanding climate change through data visualization and learning about its effects on our planet.</p>
+            
+            <div class="visualization">
+                <h3 style="text-align: center; margin-bottom: 1.5rem;">Global Temperature Changes (1880-2020)</h3>
+                <canvas id="temperatureChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Effects of Climate Change</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Rising sea levels threatening coastal communities</li>
+                            <li>More frequent and intense extreme weather events</li>
+                            <li>Loss of biodiversity and habitat destruction</li>
+                            <li>Ocean acidification harming marine life</li>
+                            <li>Changes in agricultural productivity</li>
+                            <li>Increased spread of diseases</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Carbon Footprint Calculator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="transportation">Weekly transportation (miles):</label>
+                            <input type="number" id="transportation" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="electricity">Monthly electricity usage (kWh):</label>
+                            <input type="number" id="electricity" value="300">
+                        </div>
+                        <div class="form-group">
+                            <label for="diet">Primary diet:</label>
+                            <select id="diet">
+                                <option value="meat-heavy">Meat-heavy</option>
+                                <option value="average">Average</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                        </div>
+                        <button class="btn" onclick="calculateFootprint()">Calculate Footprint</button>
+                        <div id="footprint-result" style="margin-top: 1rem; padding: 1rem; background-color: var(--light-gray); border-radius: 4px; display: none;">
+                            <p>Your estimated annual carbon footprint: <span id="carbon-value">0</span> tons CO2</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Take Climate Action</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li>Reduce energy consumption at home</li>
+                            <li>Use public transportation or carpool</li>
+                            <li>Support renewable energy sources</li>
+                            <li>Reduce meat consumption</li>
+                            <li>Advocate for climate policies</li>
+                            <li>Educate others about climate change</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean & Green Community Section -->
+    <section id="clean-community" class="section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-hands-helping"></i> Clean & Green Community</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.2rem;">Join local initiatives to keep our communities clean, promote waste segregation, and create sustainable neighborhoods.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">75%</div>
+                    <div class="stat-label">Of waste is recyclable, but only 30% is recycled</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2.01 billion</div>
+                    <div class="stat-label">Tons of municipal solid waste generated annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">13%</div>
+                    <div class="stat-label">Of global waste is recycled</div>
+                </div>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Waste Segregation Guide</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="tips-list">
+                            <li><strong>Blue Bin (Recyclables):</strong> Paper, cardboard, plastic bottles, metal cans</li>
+                            <li><strong>Green Bin (Organics):</strong> Food scraps, yard waste, compostable materials</li>
+                            <li><strong>Black Bin (Landfill):</strong> Non-recyclable plastics, styrofoam, broken glass</li>
+                            <li><strong>Special Handling:</strong> Batteries, electronics, chemicals, light bulbs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Upcoming Community Events</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="success-story">
+                            <h4>Riverside Cleanup Day</h4>
+                            <p><i class="far fa-calendar"></i> Saturday, October 15, 2023</p>
+                            <p><i class="fas fa-map-marker-alt"></i> City River Park</p>
+                            <button class="btn" style="margin-top: 0.5rem;">Register to Volunteer</button>
+                        </div>
+                        <div class="success-story">
+                            <h4>Neighborhood Recycling Drive</h4>
+                            <p><i class="far fa-calendar"></i> Sunday, October 30, 2023</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Community Center Parking Lot</p>
+                            <button class="btn" style="margin-top: 0.5rem;">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Start Your Own Initiative</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Want to organize a cleanup in your area? Here's how to get started:</p>
+                        <ul class="tips-list">
+                            <li>Identify a location that needs cleaning</li>
+                            <li>Get necessary permissions from local authorities</li>
+                            <li>Recruit volunteers through social media and community boards</li>
+                            <li>Arrange for supplies (gloves, bags, safety equipment)</li>
+                            <li>Plan for proper waste disposal</li>
+                            <li>Document and share your success!</li>
+                        </ul>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">Download Organizer's Guide</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mystery Earth -->
+    <div class="mystery-earth" id="mysteryEarth">
+        <div class="earth-body"></div>
+        <div class="message-bubble">
+            Hello! I'm your Eco Assistant. Click me to chat about saving our planet!
+        </div>
+    </div>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>SAVEFINITY Assistant</span>
+            </div>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                Hello! I'm your SAVEFINITY Assistant. I can help you learn about plastic pollution, water conservation, tree planting, climate change, and community cleanups. What would you like to know?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask me about environmental topics...">
+            <button id="chatbotSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button class="tts-toggle" id="ttsToggle" title="Toggle Text-to-Speech">
+                <i class="fas fa-volume-up"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>SAVEFINITY</span>
+                </div>
+                <p>Together, we can create a sustainable future for generations to come.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p>&copy; 2023 SAVEFINITY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Water Usage Calculator
+        function calculateWaterUsage() {
+            const showerTime = document.getElementById('shower-time').value;
+            const frequency = document.getElementById('shower-frequency').value;
+            // Average shower head uses 2.1 gallons per minute
+            const dailyUsage = showerTime * frequency * 2.1;
+            const monthlyUsage = Math.round(dailyUsage * 30);
+            
+            document.getElementById('water-usage').textContent = monthlyUsage;
+            document.getElementById('water-result').style.display = 'block';
+        }
+        
+        // Tree Pledge Function
+        function pledgeTree() {
+            const userName = document.getElementById('user-name').value;
+            const treeCount = document.getElementById('tree-count').value;
+            
+            if (userName.trim() === '') {
+                alert('Please enter your name');
+                return;
+            }
+            
+            // Update trees planted count
+            const currentTrees = parseInt(document.getElementById('trees-planted').textContent.replace(',', ''));
+            document.getElementById('trees-planted').textContent = (currentTrees + parseInt(treeCount)).toLocaleString();
+            
+            document.getElementById('pledge-result').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('user-name').value = '';
+            document.getElementById('tree-count').value = '1';
+        }
+        
+        // Carbon Footprint Calculator
+        function calculateFootprint() {
+            const transportation = document.getElementById('transportation').value;
+            const electricity = document.getElementById('electricity').value;
+            const diet = document.getElementById('diet').value;
+            
+            // Simplified calculation (not scientifically accurate)
+            let footprint = 0;
+            footprint += transportation * 0.5; // Approx CO2 from transportation
+            footprint += electricity * 0.7; // Approx CO2 from electricity
+            if (diet === "meat-heavy") footprint += 3;
+            else if (diet === "average") footprint += 2;
+            else if (diet === "vegetarian") footprint += 1;
+            
+            document.getElementById('carbon-value').textContent = Math.round(footprint * 12); // Convert to annual
+            document.getElementById('footprint-result').style.display = 'block';
+        }
+        
+        // Plastic Pledge Function
+        function takePlasticPledge() {
+            const pledgeType = document.getElementById('pledge-type').value;
+            const pledgeDuration = document.getElementById('pledge-duration').value;
+            
+            let durationText = "";
+            if (pledgeDuration === "week") durationText = "one week";
+            else if (pledgeDuration === "month") durationText = "one month";
+            else durationText = "forever";
+            
+            alert(`Thank you for pledging to reduce ${pledgeType} for ${durationText}! Every action counts.`);
+        }
+        
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tree Planting Progress Chart
+            const treeCtx = document.getElementById('treeChart').getContext('2d');
+            const treeChart = new Chart(treeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Planted', 'Remaining'],
+                    datasets: [{
+                        data: [12547, 37453],
+                        backgroundColor: [
+                            '#2e8b57',
+                            '#e0e0e0'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // Temperature Change Chart
+            const tempCtx = document.getElementById('temperatureChart').getContext('2d');
+            const tempChart = new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1880', '1900', '1920', '1940', '1960', '1980', '2000', '2020'],
+                    datasets: [{
+                        label: 'Global Temperature Anomaly (°C)',
+                        data: [-0.2, -0.1, -0.1, 0.1, 0.0, 0.2, 0.4, 1.0],
+                        borderColor: '#ff6b6b',
+                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Chatbot functionality
+        const mysteryEarth = document.getElementById('mysteryEarth');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const ttsToggle = document.getElementById('ttsToggle');
+        
+        let ttsEnabled = true;
+        
+        // Show chatbot when Earth is clicked
+        mysteryEarth.addEventListener('click', function() {
+            chatbotContainer.style.display = 'flex';
+        });
+        
+        // Close chatbot
+        chatbotClose.addEventListener('click', function() {
+            chatbotContainer.style.display = 'none';
+        });
+        
+        // Toggle text-to-speech
+        ttsToggle.addEventListener('click', function() {
+            ttsEnabled = !ttsEnabled;
+            if (ttsEnabled) {
+                ttsToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                ttsToggle.title = "Text-to-Speech Enabled";
+            } else {
+                ttsToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                ttsToggle.title = "Text-to-Speech Disabled";
+            }
+        });
+        
+        // Send message function
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message === '') return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+            
+            // Generate bot response
+            setTimeout(() => {
+                const response = generateResponse(message);
+                addMessage(response, 'bot');
+                
+                // Speak the response if TTS is enabled
+                if (ttsEnabled && 'speechSynthesis' in window) {
+                    speakText(response);
+                }
+            }, 1000);
+        }
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        // Generate bot response
+        function generateResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Plastic pollution responses
+            if (lowerMessage.includes('plastic') || lowerMessage.includes('pollution')) {
+                const responses = [
+                    "Plastic pollution is a major environmental issue. Over 8 million tons of plastic enter our oceans each year, harming marine life and ecosystems.",
+                    "Did you know that only 9% of all plastic ever produced has been recycled? Reducing single-use plastics is crucial for our planet.",
+                    "You can help reduce plastic pollution by using reusable bags, bottles, and containers. Every small change makes a difference!",
+                    "Microplastics have been found in 90% of bottled water and even in the air we breathe. Reducing plastic use protects both environmental and human health."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Water conservation responses
+            else if (lowerMessage.includes('water') || lowerMessage.includes('conservation')) {
+                const responses = [
+                    "Water conservation is essential as 2.2 billion people lack access to safe drinking water. Simple changes like shorter showers can save gallons daily.",
+                    "Fixing a leaky faucet can save up to 3,000 gallons of water per year! Small repairs make a big impact on water conservation.",
+                    "Collecting rainwater for gardening is a great way to conserve water. Plants actually prefer rainwater to tap water!",
+                    "Turning off the tap while brushing your teeth can save up to 8 gallons of water per day. That's nearly 3,000 gallons per year!"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Tree planting responses
+            else if (lowerMessage.includes('tree') || lowerMessage.includes('plant')) {
+                const responses = [
+                    "Planting trees is one of the most effective ways to combat climate change. A single mature tree can absorb up to 48 pounds of CO2 per year!",
+                    "Trees provide habitat for wildlife, prevent soil erosion, and help cool urban areas. They're nature's air conditioners!",
+                    "Deforestation accounts for about 15% of all greenhouse gas emissions. By planting trees, we're helping reverse this trend.",
+                    "Beyond environmental benefits, trees have been shown to improve mental health and well-being. Green spaces are essential for healthy communities."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Climate change responses
+            else if (lowerMessage.includes('climate') || lowerMessage.includes('global warming')) {
+                const responses = [
+                    "Climate change is causing rising sea levels, more extreme weather, and loss of biodiversity. The Earth's temperature has risen about 1°C since the late 19th century.",
+                    "The main driver of climate change is the increase in greenhouse gases from human activities like burning fossil fuels and deforestation.",
+                    "Even small actions like reducing energy consumption, using public transport, and eating less meat can help combat climate change.",
+                    "Renewable energy sources like solar and wind power are key solutions to climate change. They've become much more affordable in recent years!"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Clean community responses
+            else if (lowerMessage.includes('clean') || lowerMessage.includes('community') || lowerMessage.includes('waste')) {
+                const responses = [
+                    "Community cleanups are a great way to make a visible difference in your neighborhood while bringing people together for a common cause.",
+                    "Proper waste segregation is important - about 75% of waste is recyclable, but only 30% actually gets recycled. Knowing what goes where makes a big difference!",
+                    "Organizing a local cleanup is easier than you might think. Start with a small area, recruit volunteers, and make sure to arrange for proper waste disposal.",
+                    "Composting food scraps can reduce household waste by up to 30% while creating nutrient-rich soil for gardens. It's a win-win for your home and the environment!"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Default responses
+            else {
+                const responses = [
+                    "I'm here to help you learn about environmental topics like plastic pollution, water conservation, tree planting, climate change, and community cleanups. What specifically interests you?",
+                    "That's an interesting question! I can provide information on plastic-free living, water saving tips, tree planting initiatives, climate change facts, or community cleanup ideas. Which would you like to explore?",
+                    "I'm passionate about helping people protect our planet. Would you like to know more about reducing plastic waste, conserving water, planting trees, understanding climate change, or organizing community cleanups?",
+                    "There are so many ways to make a positive environmental impact. I can tell you about alternatives to plastic, water conservation methods, the benefits of trees, climate change solutions, or how to start a local cleanup. What would you like to focus on?"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+        }
+        
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Event listeners for chatbot
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
